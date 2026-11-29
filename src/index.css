@@ -1,0 +1,290 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Oswald', sans-serif;
+    --font-sans: 'Manrope', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --bb-obsidian: #181a1f;
+    --bb-slate: #202329;
+    --bb-panel: rgba(31, 34, 41, 0.84);
+    --bb-border: rgba(255, 255, 255, 0.065);
+    --bb-emerald: #26935d;
+    --bb-emerald-hi: #30b071;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bb-obsidian);
+    color: #f1f5f9;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* =========================================================
+   BrownBear Tactical Obsidian & Glass Architecture (Custom CSS)
+   ========================================================= */
+
+/* Primary frosted graphite panel (matches SkinBro sharp obsidian glass) */
+.bb-glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(39, 43, 51, 0.78) 0%,
+    rgba(27, 30, 36, 0.9) 100%
+  );
+  backdrop-filter: blur(20px) saturate(110%);
+  -webkit-backdrop-filter: blur(20px) saturate(110%);
+  border: 1px solid rgba(255, 255, 255, 0.068);
+  box-shadow:
+    0 22px 48px -18px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(255, 255, 255, 0.055);
+}
+
+/* Upgrader & Stage Spotlight Surface */
+.bb-arena-stage {
+  background:
+    radial-gradient(ellipse 66% 72% at 50% 42%, rgba(92, 102, 118, 0.24) 0%, rgba(33, 37, 45, 0.76) 54%, rgba(22, 25, 31, 0.94) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow:
+    0 26px 60px -20px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Stepped Tactical HUD Bracket Crest (SKINBRO/BROWNBEAR top emblem) */
+.bb-hud-crest {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 36px 8px;
+  background: radial-gradient(ellipse at 50% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 72%);
+}
+
+.bb-hud-crest::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.35) 18%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0.35) 82%, transparent 100%);
+}
+
+.bb-hud-crest::after {
+  content: '';
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: -4px;
+  height: 4px;
+  border-left: 1px solid rgba(255, 255, 255, 0.32);
+  border-right: 1px solid rgba(255, 255, 255, 0.32);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+/* Recessed Item Slot Box */
+.bb-slot-recessed {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.03) 0%, rgba(18, 20, 25, 0.72) 78%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.55);
+}
+
+/* Metallic Skin Card Surface */
+.bb-skin-tile {
+  background: linear-gradient(
+    180deg,
+    rgba(64, 70, 81, 0.42) 0%,
+    rgba(35, 38, 45, 0.92) 55%,
+    rgba(26, 29, 35, 0.98) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  box-shadow:
+    0 6px 16px -6px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.bb-skin-tile:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(80, 87, 100, 0.52) 0%,
+    rgba(43, 47, 56, 0.95) 55%,
+    rgba(32, 35, 42, 0.98) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+/* Live Feed Bright Slate Weapon Thumbnail (SkinBro signature contrast tile) */
+.bb-feed-thumb {
+  background: linear-gradient(145deg, #c7ccd4 0%, #8f96a2 52%, #59606b 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -6px 12px rgba(0, 0, 0, 0.28);
+}
+
+/* Emerald Tactical Action Button */
+.bb-btn-emerald {
+  background: linear-gradient(180deg, #2ca36c 0%, #228456 100%);
+  box-shadow:
+    0 8px 22px -6px rgba(38, 147, 93, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: filter 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.bb-btn-emerald:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow:
+    0 10px 26px -4px rgba(48, 176, 113, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.bb-btn-emerald:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Home Banners */
+.bb-purple-banner {
+  background:
+    repeating-linear-gradient(
+      -52deg,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.045) 18px,
+      transparent 18px,
+      transparent 38px
+    ),
+    linear-gradient(105deg, #4b156b 0%, #651f8c 55%, #3d1258 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bb-spectrum-banner {
+  background:
+    radial-gradient(circle at 14% 58%, rgba(94, 234, 212, 0.14), transparent 46%),
+    linear-gradient(105deg, rgba(22, 42, 46, 0.9) 0%, rgba(27, 50, 56, 0.92) 55%, rgba(24, 30, 36, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bb-card-surface {
+  background: linear-gradient(180deg, rgba(50, 55, 64, 0.9) 0%, rgba(33, 36, 43, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.bb-card-surface:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+@keyframes bbShineSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.bb-cta-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.bb-cta-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.bb-cta-shine:hover::after {
+  animation: bbShineSweep 0.65s ease-out;
+}
+
+/* Tactical Input Field */
+.bb-input {
+  background: rgba(22, 24, 29, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: #f8fafc;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.bb-input:focus {
+  outline: none;
+  border-color: rgba(48, 176, 113, 0.65);
+  background: rgba(26, 29, 36, 0.95);
+}
+
+/* Custom sleek dark scrollbar matching SkinBro / BrownBear */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #17191e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #353942;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4b505d;
+}
+
+/* =========================================================
+   Cinema Floating Roulette, Radar HUD & 4K Win Reveal CSS
+   ========================================================= */
+.bb-roulette-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+}
+
+.bb-mini-strip-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}
+
+.bb-cinema-card {
+  background: radial-gradient(circle at 50% 42%, rgba(84, 92, 108, 0.28) 0%, rgba(28, 31, 38, 0.78) 68%, rgba(20, 22, 28, 0.92) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.85);
+}
+
+.bb-radar-ring {
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes bbFloatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-3deg);
+  }
+}
+
+.bb-win-showcase-float {
+  animation: bbFloatSlow 4.2s ease-in-out infinite;
+}
+
